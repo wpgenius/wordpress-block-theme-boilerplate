@@ -1,0 +1,36 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"login": true,
+	"steps": [
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "WordPress Block Theme Boilerplate",
+				"blogdescription": "A minimal block theme to start from",
+				"permalink_structure": "/%postname%/"
+			}
+		},
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "url",
+				"url": "https://github.com/wpgenius/wordpress-block-theme-boilerplate/releases/latest/download/wordpress-block-theme-boilerplate.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; wp_set_current_user( 1 ); foreach ( array( 'A quiet start to the season', 'Notes from the workshop', 'Three things we learned this year' ) as $i => $title ) { wp_insert_post( array( 'post_title' => $title, 'post_status' => 'publish', 'post_date' => gmdate( 'Y-m-d H:i:s', time() - $i * WEEK_IN_SECONDS ), 'post_content' => '<!-- wp:paragraph --><p>This is a sample post. Open the Site Editor to change the templates, the header and the footer, or Styles to switch to the Evening variation.</p><!-- /wp:paragraph -->' ) ); }"
+		}
+	]
+}

@@ -1,0 +1,5 @@
+# Theme Check warnings that `bin/presubmit/run.sh --strict` accepts for this
+# theme: one grep -E pattern per line, matched against the WARNING and
+# RECOMMENDED lines of release/presubmit/theme-check.txt. Add a warning here
+# only when WordPress.org accepts it for your theme, and say why in a comment.
+# REQUIRED findings always fail.

@@ -1,0 +1,35 @@
+/*
+Theme Name: WordPress Block Theme Boilerplate
+Theme URI: https://github.com/wpgenius/wordpress-block-theme-boilerplate
+Author: Team WPGenius
+Author URI: https://wpgenius.in
+Description: A minimal block theme to start from: templates, template parts, patterns and a style variation, all styled from theme.json.
+Requires at least: 6.6
+Tested up to: 7.2
+Requires PHP: 7.4
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: wordpress-block-theme-boilerplate
+Tags: blog, one-column, wide-blocks, block-patterns, custom-colors, custom-menu, editor-style, featured-images, full-site-editing, style-variations, template-editing, threaded-comments, translation-ready
+
+WordPress Block Theme Boilerplate, (C) 2026 Team WPGenius.
+WordPress Block Theme Boilerplate is distributed under the terms of the GNU GPL v2 or later.
+*/
+
+/*
+ * Most styles live in theme.json. Add CSS here only for what theme.json
+ * cannot express; functions.php loads this file on the front end and in the
+ * editor.
+ */
+
+/* A visible focus outline on every focusable element. */
+:where(.wp-site-blocks) :focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
+}
+
+/* Underlines that clear descenders. */
+a {
+	text-underline-offset: 0.2em;
+}

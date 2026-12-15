@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#fbfaf7"/>
+  <!-- Header -->
+  <text x="90" y="92" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="30" font-weight="600" fill="#1c1b19">WordPress Block Theme Boilerplate</text>
+  <g font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="21" fill="#2f5d50">
+    <text x="800" y="90">Blog</text>
+    <text x="880" y="90">About</text>
+    <text x="975" y="90">Contact</text>
+  </g>
+  <!-- Heading -->
+  <text x="260" y="228" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="58" font-weight="600" fill="#1c1b19">Latest posts</text>
+  <!-- Post 1 -->
+  <text x="260" y="318" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="34" font-weight="600" fill="#1c1b19">A quiet start to the season</text>
+  <text x="260" y="352" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="17" fill="#63605a">December 15, 2026</text>
+  <rect x="260" y="376" width="680" height="12" rx="6" fill="#d9d4c9"/>
+  <rect x="260" y="400" width="640" height="12" rx="6" fill="#d9d4c9"/>
+  <rect x="260" y="424" width="430" height="12" rx="6" fill="#d9d4c9"/>
+  <!-- Post 2 -->
+  <text x="260" y="506" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="34" font-weight="600" fill="#1c1b19">Notes from the workshop</text>
+  <text x="260" y="540" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="17" fill="#63605a">December 8, 2026</text>
+  <rect x="260" y="564" width="680" height="12" rx="6" fill="#d9d4c9"/>
+  <rect x="260" y="588" width="560" height="12" rx="6" fill="#d9d4c9"/>
+  <!-- Call to action -->
+  <rect x="260" y="640" width="680" height="76" rx="4" fill="#2f5d50"/>
+  <text x="600" y="687" text-anchor="middle" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="22" fill="#fbfaf7">Read the blog</text>
+  <!-- Footer -->
+  <rect x="0" y="770" width="1200" height="130" fill="#e8e1d3"/>
+  <text x="90" y="830" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="24" font-weight="600" fill="#1c1b19">WordPress Block Theme Boilerplate</text>
+  <text x="90" y="860" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="17" fill="#63605a">Just another WordPress site</text>
+  <text x="1110" y="845" text-anchor="end" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="17" fill="#63605a">Powered by WordPress</text>
+</svg>
