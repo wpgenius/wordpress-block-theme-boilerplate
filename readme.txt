@@ -30,6 +30,10 @@ No. It loads no fonts, scripts or images from other sites.
 
 == Changelog ==
 
+= 1.0.0 - 2026-12-15 =
+
+* Initial release.
+
 == Copyright ==
 
 WordPress Block Theme Boilerplate WordPress Theme, (C) 2026 Team WPGenius.
