@@ -354,6 +354,10 @@ release is still the latest. Manual runs don't wait.
 To test the connection without uploading, run **Deploy** manually from the
 Actions tab with *deploy* unticked.
 
+The manual run's *assets_only* option uploads WordPress.org directory images
+to plugin SVN, so it is for plugins: in a theme it stops with an error. A
+theme's only image is `screenshot.png`, which ships in the zip.
+
 The zip's folder name is the repo name; set the repo variable `PLUGIN_SLUG`
 (the name is shared with the plugin boilerplate) when the theme's slug differs.
 
