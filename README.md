@@ -50,9 +50,9 @@ the release, deploy and linked-issue workflows, `.github/scripts/` and
 `bin/setup-github.sh` are the same files.
 
 **Using Claude Code?** The [wp-repo-standard](https://github.com/wpgenius/wp-repo-standard)
-plugin does the setup for you, and `/wp-repo-standard:adopt` brings any existing
-plugin or theme repo up to the same workflow. See
-[With Claude Code](#with-claude-code-optional).
+plugin does the setup for you: `/wp-repo-standard:new` starts a block theme from
+this repo, and `/wp-repo-standard:adopt` brings any existing plugin or theme repo
+up to the same workflow. See [With Claude Code](#with-claude-code-optional).
 
 ## Try it in your browser
 
@@ -75,6 +75,10 @@ for your own theme it works once the repo is public and has a release.
 You need `git`, `perl` (both preinstalled on macOS and Linux) and, for step 4,
 the [GitHub CLI](https://cli.github.com) signed in with `gh auth login`.
 The examples create a theme called **Acme Studio**; use your own names.
+
+> **Tip:** with Claude Code, `/wp-repo-standard:new` runs all of these steps for
+> you (choose "block theme"), including the GitHub repo and its settings. See
+> [With Claude Code](#with-claude-code-optional) to install it.
 
 ### 1. Get the code
 
@@ -358,7 +362,8 @@ The zip's folder name is the repo name; set the repo variable `PLUGIN_SLUG`
 ### With Claude Code (optional)
 
 The Claude Code plugin **[wp-repo-standard](https://github.com/wpgenius/wp-repo-standard)**
-does it for you. Install it once:
+does it for you. Install it from the
+[Claude plugin directory](https://claude.ai/customize/plugins/id/79b782a9-6c8c-41f9-bef5-64db744f573e%40anthropic-plugin-directory) (Verified), or from its marketplace:
 
 ```bash
 claude plugin marketplace add wpgenius/wp-repo-standard
@@ -368,8 +373,12 @@ claude plugin marketplace add wpgenius/wp-repo-standard
 claude plugin install wp-repo-standard@wpgenius
 ```
 
-Then `/wp-repo-standard:adopt` audits the current plugin or theme repo against
-this standard and adds the files and GitHub settings in one pull request.
+| Command | What it does |
+|---|---|
+| `/wp-repo-standard:new` | Asks plugin, classic theme or block theme, and starts from the matching starter (this repo for a block theme): renamed, version 1.0.0, the GitHub repo and its settings. |
+| `/wp-repo-standard:adopt` | Brings the current plugin or theme repo up to this standard in one pull request (one issue per change). |
+| `/wp-repo-standard:submit` | Gets a plugin or theme through WordPress.org review. For themes: the Theme Review handbook's required items, the Theme Unit Test, replies on the Trac ticket and the zip uploads. |
+| `/wp-repo-standard:assets` | Directory images for plugins (a theme's image is `screenshot.png`). |
 
 ### By hand
 
