@@ -146,7 +146,7 @@ jobs:
           bin/rename.sh "Acme Studio" --author "Acme Inc" --author-uri https://example.com --github acme/acme-studio --yes
           grep -q '^Text Domain: acme-studio$' style.css
           test -f languages/acme-studio.pot
-          if grep -rIn --exclude-dir={.git,.claude,vendor,node_modules} --exclude={README.md,rename.sh,composer.lock,package-lock.json} \
+          if grep -rIn --exclude-dir={.git,.claude,vendor,node_modules} --exclude={README.md,rename.sh,composer.lock} \
             -ie mytheme -e wordpress-block-theme-boilerplate -e 'WordPress Block Theme Boilerplate' .; then
             echo "::error::bin/rename.sh left the names above behind."
             exit 1
