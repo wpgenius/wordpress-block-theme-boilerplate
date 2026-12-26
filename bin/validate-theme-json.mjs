@@ -17,14 +17,42 @@ if ( existsSync( 'styles' ) ) {
 	}
 }
 
+// schemas.wp.org is sometimes briefly unavailable: network errors, HTTP 429
+// and 5xx are retried, waiting 2, 4 and 8 seconds (SCHEMA_RETRIES attempts
+// after the first, default 3).
+const RETRIES = Number( process.env.SCHEMA_RETRIES ?? 3 );
+const sleep = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
+async function download( url ) {
+	for ( let attempt = 0; ; attempt++ ) {
+		let problem;
+		try {
+			const res = await fetch( url );
+			if ( res.ok ) {
+				return await res.json();
+			}
+			problem = `HTTP ${ res.status }`;
+			if ( res.status !== 429 && res.status < 500 ) {
+				throw new Error( `Could not download the schema ${ url } (${ problem })` );
+			}
+		} catch ( e ) {
+			if ( e.message.startsWith( 'Could not download' ) ) {
+				throw e;
+			}
+			problem = problem || e.message;
+		}
+		if ( attempt >= RETRIES ) {
+			throw new Error( `Could not download the schema ${ url } (${ problem }, after ${ attempt + 1 } attempts)` );
+		}
+		const wait = 2000 * 2 ** attempt;
+		console.warn( `Schema download failed (${ problem }); retrying in ${ wait / 1000 }s: ${ url }` );
+		await sleep( wait );
+	}
+}
+
 const validators = new Map();
 async function validatorFor( url ) {
 	if ( ! validators.has( url ) ) {
-		const res = await fetch( url );
-		if ( ! res.ok ) {
-			throw new Error( `Could not download the schema ${ url } (HTTP ${ res.status })` );
-		}
-		const schema = await res.json();
+		const schema = await download( url );
 		const draft4 = String( schema.$schema || '' ).includes( 'draft-04' );
 		const AjvClass = draft4 ? Ajv : Ajv7;
 		const ajv = new AjvClass( { allErrors: true, strict: false } );
