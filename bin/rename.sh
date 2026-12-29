@@ -244,11 +244,20 @@ if [ -f readme.txt ]; then
 	fi
 fi
 
-# The translation template's header names the author and website too.
-if [ -f "languages/$SLUG.pot" ] && [ -n "$AUTHOR" ]; then
-	perl -pi -e '
-		s/^msgid "\Q$ENV{OLD_AUTHOR}\E"$/msgid "$ENV{AUTHOR}"/;
-		s/^msgid "\Q$ENV{OLD_AUTHOR_URI}\E"$/msgid "$ENV{AUTHOR_URI}"/ if length $ENV{AUTHOR_URI};
+# The translation template repeats the style.css header: take each value from
+# there, so the two match whichever options were given. `composer make-pot`
+# rebuilds the whole file.
+if [ -f "languages/$SLUG.pot" ]; then
+	perl -0pi -e '
+		BEGIN {
+			local $/ = "\n";
+			open my $h, "<", "style.css" or die "style.css: $!";
+			while (<$h>) { $v{$1} ||= $2 if /^(Theme Name|Theme URI|Description|Author|Author URI):[ \t]*(.*?)\s*$/; }
+			for (keys %v) { ($q{$_} = $v{$_}) =~ s/(["\\])/\\$1/g; }
+		}
+		s/^# Copyright \(C\) \d{4} .*$/# Copyright (C) $ENV{YEAR} $v{Author}/m if length $ENV{AUTHOR};
+		s/^"Project-Id-Version: .*$/"Project-Id-Version: $q{"Theme Name"} 1.0.0\\n"/m;
+		s/^(#\. (Theme Name|Theme URI|Description|Author|Author URI) of the theme\n(?:#.*\n)*msgid )(.*)$/$1 . (length $q{$2} ? "\"$q{$2}\"" : $3)/gme;
 	' "languages/$SLUG.pot"
 fi
 
