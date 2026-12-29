@@ -33,7 +33,7 @@ deploys). Rename it with one command and start building.
   editor, a version constant, and a pattern category. No build step.
 
 **The workflow around it**
-- WordPress Coding Standards, PHP syntax (7.4–8.5), `theme.json` schema
+- WordPress Coding Standards, security sniffs, PHP syntax (7.4–8.5), `theme.json` schema
   validation, **Theme Check** (the plugin the WordPress.org theme review uses)
   and a `WP_DEBUG` run that renders every template, all on every pull request.
 - **Automatic releases:** merge a pull request and, if the theme changed, a new
@@ -243,6 +243,7 @@ npm ci
 |---|---|
 | `composer lint` | PHP syntax check |
 | `composer phpcs` / `composer phpcbf` | WordPress Coding Standards (check / auto-fix) |
+| `composer security` | Every security finding: escaping, input validation and sanitizing, nonces, prepared SQL (`phpcs-security.xml.dist`). For reviews; CI checks only the lines a change touches |
 | `npm run validate:theme-json` | `theme.json` and `styles/*.json` against the schema their `$schema` names |
 | `composer make-pot` | Regenerate `languages/*.pot` (strings from PHP, patterns, `theme.json` and `style.css`) |
 | `bin/presubmit/run.sh` | Theme Check, then a `WP_DEBUG` run on the lowest and newest PHP (WordPress Playground, no Docker). See [Submitting to WordPress.org](#submitting-to-wordpressorg) |
@@ -252,6 +253,12 @@ npm ci
 Code loads in this repo: block themes (theme.json, templates, parts, style
 variations) and patterns. A monthly workflow opens a pull request when they
 change upstream. They are not part of the theme zip.
+
+**For people and coding agents.** [`REQUIREMENTS.md`](REQUIREMENTS.md) says what the
+theme must do (purpose, users, features, out of scope, versions, services, data);
+[`AGENTS.md`](AGENTS.md) gives agents the commands, the layout, the theme rules and the
+repo rules, and `CLAUDE.md` points Claude Code to it. `bin/rename.sh` gives your theme a
+`REQUIREMENTS.md` to fill in. None of them ship.
 
 ## How changes ship
 
@@ -266,8 +273,11 @@ issue  →  branch  →  pull request (Closes #N)  →  squash merge to main  �
   PR whose description has no `Closes #N`. One request with several changes =
   one issue per change, delivered in one PR.
 - **CI** runs on every PR and must pass before merging: PHP 7.4–8.5 syntax,
-  PHPCS, `theme.json` schema, Theme Check, and the pre-submission `WP_DEBUG`
-  run. Keep `Tested up to` in `style.css` and `readme.txt` at the latest
+  PHPCS, the security sniffs, `theme.json` schema, Theme Check, and the
+  pre-submission `WP_DEBUG` run. The **Security** job fails only on security errors
+  in lines the PR adds or edits (`.github/scripts/security-check.sh`), so a theme
+  with older findings isn't stuck; it can't see a check that was removed, so it
+  doesn't replace a review. Keep `Tested up to` in `style.css` and `readme.txt` at the latest
   WordPress: bump it after testing each new version.
 - **Releases are automatic.** On each merge to `main`, the
   [Release workflow](.github/workflows/release.yml):
@@ -404,10 +414,12 @@ the version kept in `style.css`.
 | `bin/validate-theme-json.mjs` | `theme.json` schema validation |
 | `bin/screenshot.sh`, `.wordpress-org/screenshot.svg` | Renders `screenshot.png` |
 | `.wordpress-org/blueprints/blueprint.json` | The Playground demo |
+| `REQUIREMENTS.md`, `AGENTS.md`, `CLAUDE.md` | What the theme must do; instructions for coding agents (not shipped) |
 | `.claude/skills/` | WordPress skills for Claude Code (from WordPress/agent-skills; not shipped) |
 | `CONTRIBUTING.md`, `SECURITY.md`, `.github/ISSUE_TEMPLATE/` | How to contribute and report security issues |
 | `docker-compose.yml`, `.env.example` | Local WordPress + MariaDB + phpMyAdmin |
 | `composer.json`, `phpcs.xml.dist`, `package.json` | Dev tools: coding standards, translation template, schema check |
+| `phpcs-security.xml.dist`, `.github/scripts/security-check.sh` | Security sniffs only: CI's Security job (changed lines) and `composer security` (all) |
 
 ## License
 

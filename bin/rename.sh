@@ -170,6 +170,54 @@ if [ -f .github/workflows/ci.yml ]; then
 	' .github/workflows/ci.yml
 fi
 
+# AGENTS.md: the lines about the boilerplate itself go.
+if [ -f AGENTS.md ]; then
+	perl -0pi -e 's/^<!-- Boilerplate only \(start\) -->\n.*?^<!-- Boilerplate only \(end\) -->\n\n?//msg' AGENTS.md
+fi
+
+# REQUIREMENTS.md describes the boilerplate; your theme starts with the headings.
+if [ -f REQUIREMENTS.md ]; then
+	cat >REQUIREMENTS.md <<EOF
+# Requirements: $NAME
+
+What this theme must do, for the people and the coding agents who change it.
+Keep it short and true; update it in the same pull request as a change it describes.
+Replace each line in brackets.
+
+## Purpose
+
+[What kind of site it is for and what it should look and feel like, in two or
+three sentences.]
+
+## Users
+
+[Who uses it: site visitors, editors, administrators, developers.]
+
+## Must-have features
+
+- [Each template, pattern and style variation it can't ship without.]
+
+## Out of scope
+
+- [What it deliberately doesn't do. Custom blocks, post types and shortcodes
+  belong in a plugin.]
+
+## Supported versions
+
+- WordPress 6.6 or later (\`Requires at least\`), tested up to the latest release.
+- PHP 7.4 or later (\`Requires PHP\`).
+
+## Dependencies and outside services
+
+- [Plugins it works with, bundled fonts, images and libraries with their licences,
+  and every outside service it calls: what is sent and when. "None" is an answer.]
+
+## Data stored
+
+- [Options or theme mods it creates. "None" is an answer.]
+EOF
+fi
+
 if [ -f "languages/$OLD_SLUG.pot" ]; then
 	git mv -f "languages/$OLD_SLUG.pot" "languages/$SLUG.pot" 2>/dev/null || mv "languages/$OLD_SLUG.pot" "languages/$SLUG.pot"
 fi
