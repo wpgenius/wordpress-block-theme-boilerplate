@@ -69,7 +69,7 @@ security sniffs on the lines a change touches.
 - Releases are automatic: a merge that changes the shipped files makes one. Never
   edit the version in `style.css` or the changelog in `readme.txt` by hand; the
   changelog comes from the closed issues' titles.
-- Escape output late; validate and sanitize any input. Prefix PHP functions,
-  constants and handles with `mytheme`.
+- Escape output late; validate and sanitize any input. Prefix PHP functions
+  and constants with `mytheme`, and style handles with `mytheme-`.
 - No credits to an AI tool in commits or pull requests, and never write the
   phrases that skip CI in a pull request title or body.
