@@ -6,7 +6,8 @@ name: CI
 # release zip), and the strict pre-submission run (bin/presubmit/run.sh):
 # the theme activated with WP_DEBUG on the lowest and newest PHP, every block
 # and pattern it uses present, and home, single, page, archive, search and 404
-# rendered without a PHP notice.
+# rendered without a PHP notice; and the security sniffs on the lines a change
+# adds or edits (Security).
 # In the boilerplate itself it also renames a copy and checks the result.
 #
 # The last job, "CI", passes only when every other job passed. It is the one
@@ -64,6 +65,44 @@ jobs:
 
       - name: Run PHPCS (annotates the PR diff)
         run: vendor/bin/phpcs -q --report-full --report-checkstyle=./phpcs-report.xml || (cs2pr ./phpcs-report.xml && exit 1)
+
+  # A job of its own, so a repo can make the PHPCS job report-only (an older
+  # theme with many findings) and keep this one. It fails only on security
+  # errors in lines the change adds or edits; .github/scripts/security-check.sh
+  # explains what that can't see.
+  security:
+    name: Security
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the comparison needs the base commit
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer
+
+      - run: composer install --no-interaction --no-progress
+
+      # Pull requests: the lines changed against the base branch. Pushes to
+      # main: the pushed range; a first push has no range, so every finding is
+      # listed without failing.
+      - name: Security sniffs on changed lines
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            .github/scripts/security-check.sh --base "origin/$BASE_REF"
+          elif [ -z "$BEFORE" ] || [ -z "${BEFORE//0/}" ]; then
+            echo "First push: no earlier commit to compare with, so every finding is listed."
+            .github/scripts/security-check.sh --all
+          else
+            .github/scripts/security-check.sh --base "$BEFORE"
+          fi
 
   theme-json:
     name: theme.json schema
@@ -162,7 +201,7 @@ jobs:
     name: CI
     # Runs even when a job above failed, so the required check always reports.
     if: always()
-    needs: [php-lint, phpcs, theme-json, theme-check, presubmit, rename]
+    needs: [php-lint, phpcs, security, theme-json, theme-check, presubmit, rename]
     runs-on: ubuntu-latest
     steps:
       - name: All jobs passed

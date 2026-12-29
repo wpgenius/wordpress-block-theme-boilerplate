@@ -10,6 +10,7 @@ Closes #
 - [ ] `composer lint`, `composer phpcs` and `npm run validate:theme-json` pass
 - [ ] `bin/presubmit/run.sh` passes (Theme Check and the `WP_DEBUG` run)
 - [ ] Tried in WordPress, front end and Site Editor
+- [ ] Security: output escaped (patterns too), input validated and sanitized, nonce and capability checks on every action (`composer security`)
 
 <!--
 Will merging this make a release? Only if the theme zip changes, that is, a

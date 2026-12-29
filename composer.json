@@ -28,12 +28,14 @@
 		"lint": "parallel-lint --exclude vendor --exclude node_modules .",
 		"phpcs": "phpcs",
 		"phpcbf": "phpcbf",
+		"security": "bash .github/scripts/security-check.sh --all",
 		"make-pot": "wp i18n make-pot . languages/wordpress-block-theme-boilerplate.pot --slug=wordpress-block-theme-boilerplate --domain=wordpress-block-theme-boilerplate --exclude=bin,vendor,node_modules,release,.claude,.github,.wordpress-org"
 	},
 	"scripts-descriptions": {
 		"lint": "Check every PHP file for syntax errors.",
 		"phpcs": "Check code against WordPress Coding Standards.",
 		"phpcbf": "Automatically fix coding standards issues where possible.",
+		"security": "List every security finding (escaping, input, nonces, SQL); CI fails only on new ones.",
 		"make-pot": "Regenerate the translation template in languages/."
 	}
 }
