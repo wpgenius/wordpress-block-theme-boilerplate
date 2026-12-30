@@ -45,7 +45,9 @@ into a new theme.
 
 - No runtime dependencies beyond WordPress; Composer and npm packages are for
   development only and don't ship.
-- It does not connect to any outside service. Fonts are system fonts.
+- The theme does not connect to any outside service. Fonts are system fonts.
+- In the GitHub repo, the Props Bot workflow sends contributors' GitHub usernames
+  and the repo's name to WordPress.org, to credit them on pull requests.
 
 ## Data stored
 

@@ -173,7 +173,7 @@ follows the flow below: open an issue, branch, PR, merge.
 ```
 style.css              theme header (name, version, tags, licence) and the few rules theme.json can't express
 theme.json             settings (palette, fonts, sizes, spacing, layout) and styles, schema version 3
-functions.php          loads style.css, defines MYTHEME_VERSION, registers the pattern category
+functions.php          loads style.css, defines the version constant, registers the pattern category
 templates/             index, home, single, page, page-no-title, archive, search, 404 (block markup)
 parts/                 header, footer (template parts)
 patterns/              PHP patterns registered from their file headers (Title, Slug, Categories, Inserter)
@@ -272,6 +272,9 @@ issue  →  branch  →  pull request (Closes #N)  →  squash merge to main  �
   `bin/setup-github.sh --linked-issue off`). The *Linked issue* check fails a
   PR whose description has no `Closes #N`. One request with several changes =
   one issue per change, delivered in one PR.
+- **Props Bot** comments on each PR with the people to credit; nothing is added to
+  the commit by itself. It sends their GitHub usernames and the repo's name to
+  WordPress.org. Delete `.github/workflows/props-bot.yml` to stop it.
 - **CI** runs on every PR and must pass before merging: PHP 7.4–8.5 syntax,
   PHPCS, the security sniffs, `theme.json` schema, Theme Check, and the
   pre-submission `WP_DEBUG` run. The **Security** job fails only on security errors
@@ -407,7 +410,7 @@ the version kept in `style.css`.
 |---|---|
 | `readme.txt` | Theme readme; the changelog is maintained by the release workflow |
 | `.distignore` | What stays out of the zip and deploys (and so never triggers a release) |
-| `.github/` | CI, release, deploy, linked-issue check, skills sync, Dependabot |
+| `.github/` | CI, release, deploy, linked-issue check, skills sync, Props Bot, Dependabot |
 | `bin/rename.sh` | Turns the boilerplate into your theme (names, slug, prefix, version) |
 | `bin/setup-github.sh` | One-time GitHub settings for a new repo |
 | `bin/presubmit/` | Theme Check and the `WP_DEBUG` run, in WordPress Playground |
