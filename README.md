@@ -293,6 +293,9 @@ issue  →  branch  →  pull request (Closes #N)  →  squash merge to main  �
      `readme.txt`, and commits that to `main`;
   4. tags the commit and publishes a GitHub release with the theme zip
      (`releases/latest/download/<slug>.zip`).
+
+  Forks make no releases, unless the fork sets the repo variable
+  `RELEASE_ON_FORK` to `true`.
 - **Deploys are off by default.** See below.
 
 **The changelog.** Each release adds an entry like this to `readme.txt`:
